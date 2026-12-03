@@ -20,6 +20,7 @@ export type Database = {
           created_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           client_key: string
           created_at?: string
@@ -39,6 +40,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           name: string
@@ -73,6 +75,7 @@ export type Database = {
           txid: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           check_in: string
           check_out: string
@@ -127,6 +130,7 @@ export type Database = {
           txid: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           guest_name?: string | null
@@ -169,6 +173,7 @@ export type Database = {
           updated_at: string
           user_uid: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -213,6 +218,7 @@ export type Database = {
           verified_at: string
           wallet_permission_verified_at: string | null
         }
+        ComputedFields: never
         Insert: {
           identity_source?: string
           uid: string
