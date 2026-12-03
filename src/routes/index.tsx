@@ -1079,7 +1079,8 @@ const FACILITIES = [
 function BookingForm({ initialRoom }: { initialRoom?: string } = {}) {
   const { pay: piPay, paying, error: piError } = usePiPayment();
   const storeBooking = useServerFn(saveBooking);
-  const [name, setName] = useState("");
+  const { user: bookingPiUser, signIn: bookingSignIn } = usePiAuth();
+  const name = bookingPiUser ? `@${bookingPiUser.username}` : "";
   const [phone, setPhone] = useState<Value | undefined>();
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
@@ -1143,8 +1144,12 @@ function BookingForm({ initialRoom }: { initialRoom?: string } = {}) {
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const trimmedName = name.trim().slice(0, 80);
-    if (!trimmedName) return setError("Please enter your full name.");
-    if (!phone || !isValidPhoneNumber(phone)) {
+    if (!trimmedName) {
+      setError("Please sign in with Pi to book.");
+      void bookingSignIn();
+      return;
+    }
+    if (phone && !isValidPhoneNumber(phone)) {
       return setError("Please choose your country and enter a valid phone number.");
     }
     if (!checkIn || !checkOut) return setError("Please choose your check-in and check-out dates.");
@@ -1174,7 +1179,7 @@ function BookingForm({ initialRoom }: { initialRoom?: string } = {}) {
           kind: "room_booking_form",
           room,
           name: trimmedName,
-          phone: fullPhone,
+          ...(fullPhone ? { phone: fullPhone } : {}),
           checkIn,
           checkOut,
           guests,
@@ -1187,7 +1192,7 @@ function BookingForm({ initialRoom }: { initialRoom?: string } = {}) {
           data: {
             confirmationCode: code,
             guestName: trimmedName,
-            phone: fullPhone,
+            phone: fullPhone || undefined,
             checkIn,
             checkOut,
             nights: nights > 0 ? nights : 1,
@@ -1231,7 +1236,7 @@ function BookingForm({ initialRoom }: { initialRoom?: string } = {}) {
       `*KIZAZI SAFARI LODGE — PAYMENT RECEIPT*\n\n` +
       `Booking Code: ${confirmation}\n` +
       `Guest: ${name}\n` +
-      `Phone: ${phone ?? ""}\n` +
+      (phone ? `Phone: ${phone}\n` : "") +
       `Room: ${room}\n` +
       `Check-in: ${checkIn}\n` +
       `Check-out: ${checkOut}\n` +
@@ -1243,7 +1248,7 @@ function BookingForm({ initialRoom }: { initialRoom?: string } = {}) {
       `Status: PAID ✅ (verified with Pi Network)`;
     const rows: [string, string][] = [
       ["Guest", name],
-      ["Phone", String(phone ?? "")],
+      ...(phone ? ([["Phone", String(phone)]] as [string, string][]) : []),
       ["Room", room],
       ["Check-in", checkIn],
       ["Check-out", checkOut],
@@ -1297,18 +1302,14 @@ function BookingForm({ initialRoom }: { initialRoom?: string } = {}) {
   return (
     <form onSubmit={onSubmit} className="space-y-5">
       <div>
-        <label htmlFor="bf-name" className={label}>Full Name</label>
-        <input
-          id="bf-name"
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          maxLength={80}
-          required
-          autoComplete="name"
-          placeholder="Jane Doe"
-          className={field}
-        />
+        <p className={label}>Booking for</p>
+        {bookingPiUser ? (
+          <p className="text-sm text-white">Booking for: @{bookingPiUser.username}</p>
+        ) : (
+          <button type="button" onClick={() => void bookingSignIn()} className="text-sm text-savannah underline">
+            Sign in with Pi to book
+          </button>
+        )}
       </div>
 
       <div className="grid grid-cols-2 gap-4">
@@ -1375,7 +1376,7 @@ function BookingForm({ initialRoom }: { initialRoom?: string } = {}) {
       </div>
 
       <div>
-        <label htmlFor="bf-phone" className={label}>Phone Number</label>
+        <label htmlFor="bf-phone" className={label}>Phone Number (Optional)</label>
         <PhoneInput
           id="bf-phone"
           international
@@ -1383,14 +1384,13 @@ function BookingForm({ initialRoom }: { initialRoom?: string } = {}) {
           countryCallingCodeEditable={false}
           value={phone}
           onChange={setPhone}
-          required
           autoComplete="tel"
           aria-label="International phone number"
-          placeholder="Enter phone number"
+          placeholder="+255 ..."
           className="international-phone-input"
         />
         <p className="mt-1 text-[10px] text-white/40">
-          Choose your country, then enter your phone number.
+          Only for airport transfer coordination on your arrival day. We will not use it for marketing.
         </p>
       </div>
 

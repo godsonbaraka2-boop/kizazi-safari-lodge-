@@ -5,7 +5,7 @@ import { roomPricePerNight, roomTotal, foodTotal, tourPrice, nightsBetween } fro
 const bookingSchema = z.object({
   confirmationCode: z.string().min(3).max(20),
   guestName: z.string().min(1).max(80),
-  phone: z.string().min(5).max(20),
+  phone: z.string().min(5).max(20).optional(),
   checkIn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   checkOut: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   nights: z.number().int().min(1).max(365),
@@ -93,7 +93,7 @@ export const saveBooking = createServerFn({ method: "POST" })
     const { error } = await supabaseAdmin.from("bookings").insert({
       confirmation_code: data.confirmationCode,
       guest_name: data.guestName,
-      phone: data.phone,
+      phone: data.phone ?? "—",
       check_in: data.checkIn,
       check_out: data.checkOut,
       nights,
