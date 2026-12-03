@@ -89,8 +89,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "Kizazi Safari Lodge — Pi Payments, Tanzania" },
       { name: "twitter:description", content: "Book rooms, meals and safari tours in Arusha, Tanzania and pay in Pi (π) at GCV." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/68e36fad-c67f-4957-9931-7b9a60c5ed1b/id-preview-03a0a2de--044ee377-79f6-4964-819e-e5d40a56d6c3.lovable.app-1781948734121.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/68e36fad-c67f-4957-9931-7b9a60c5ed1b/id-preview-03a0a2de--044ee377-79f6-4964-819e-e5d40a56d6c3.lovable.app-1781948734121.png" },
     ],
     links: [
       { rel: "icon", type: "image/png", href: "/favicon.png" },
