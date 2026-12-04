@@ -42,7 +42,7 @@ function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="text-earth-900/60 text-sm">Kizazi Safari Lodge</p>
-          <p className="text-earth-900/60 text-sm mt-2">Last updated: 3 December 2026</p>
+          <p className="text-earth-900/60 text-sm mt-2">Last updated: 4 December 2026</p>
         </div>
 
         <section className="prose prose-earth max-w-none space-y-8 text-lg leading-relaxed mb-12">
@@ -89,6 +89,11 @@ function PrivacyPolicyPage() {
           <div>
             <h2 className="text-xl font-bold mb-4">Security and retention</h2>
             <p>We use backend payment verification and restricted administrative access to protect operational records. No online system can guarantee absolute security. We retain booking, order, account, and reward records as needed to provide services, resolve disputes, prevent fraud, and meet applicable record-keeping obligations. Browser preferences remain until you clear them or the app removes them. Public blockchain records have their own permanent retention.</p>
+          </div>
+
+          <div>
+            <h2 className="text-xl font-bold mb-4">Children</h2>
+            <p>Our services are intended for adults making travel arrangements. We do not knowingly collect personal information from children. If you believe a child has provided information to us, contact us and we will delete it where we are allowed to.</p>
           </div>
 
           <div>
