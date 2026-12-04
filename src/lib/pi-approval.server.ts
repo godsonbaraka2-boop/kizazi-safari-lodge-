@@ -1,3 +1,4 @@
+import { getPiApiKey } from "./pi-key.server";
 import { roomTotal, foodTotal, tourPrice, nightsBetween } from "./prices";
 
 const BLOCKING = ["confirmed", "paid", "checked-in"];
@@ -9,7 +10,7 @@ const BLOCKING = ["confirmed", "paid", "checked-in"];
 export async function checkPaymentBeforeApproval(
   paymentId: string,
 ): Promise<{ ok: true } | { ok: false; reason: string }> {
-  const key = process.env.PI_API_KEY;
+  const key = getPiApiKey();
   if (!key) return { ok: false, reason: "Payments are not configured" };
   const res = await fetch(`https://api.minepi.com/v2/payments/${encodeURIComponent(paymentId)}`, {
     headers: { Authorization: `Key ${key}` },

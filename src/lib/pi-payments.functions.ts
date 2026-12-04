@@ -1,3 +1,4 @@
+import { getPiApiKey } from "./pi-key.server";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { assertOwnedPayment, type OwnedPiPayment } from "./pi-payment-policy";
@@ -5,7 +6,7 @@ import { assertOwnedPayment, type OwnedPiPayment } from "./pi-payment-policy";
 const PI_API_BASE = "https://api.minepi.com/v2";
 
 function getApiKey(): string {
-  const key = process.env.PI_API_KEY;
+  const key = getPiApiKey();
   if (!key) throw new Error("PI_API_KEY is not configured on the server");
   return key;
 }

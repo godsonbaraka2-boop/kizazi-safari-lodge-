@@ -17,3 +17,4 @@
 - Verified Pi identities and reward history are backend-only; reward payouts require admin verification, a dedicated app wallet, explicit Testnet checks, a globally serialized durable record, and identical-XDR reconciliation to avoid duplicate transfers.
 - Vercel deploys must be followed by `vercel alias set <deployment> kizazi-safari-lodge.vercel.app`; the domain belongs to another Vercel project, so `--prod` alone does not update it.
 - Reward creation releases its global lock only on explicit Pi wallet-permission rejection; ambiguous results stay in review, and historical recipient identities require a completed Pi payment with a matching transaction, never a guest-entered name.
+- Pi API key is chosen per request host in src/lib/pi-key.server.ts: Mainnet hosts use PI_MAINNET_API_KEY, all others PI_API_KEY; rewards stay on the Testnet key. Why: Testnet and Mainnet Pi apps have separate keys and domains.

@@ -1,3 +1,4 @@
+import { getPiApiKey } from "./pi-key.server";
 /**
  * Server-only: confirms with Pi Network that a payment really happened
  * before the app records a booking or order as paid.
@@ -6,7 +7,7 @@ export async function verifyPiPayment(
   paymentId: string,
   expectedAmount: number,
 ): Promise<{ ok: true; txid: string } | { ok: false; reason: string }> {
-  const key = process.env.PI_API_KEY;
+  const key = getPiApiKey();
   if (!key) return { ok: false, reason: "Payments are not configured" };
   try {
     const res = await fetch(
