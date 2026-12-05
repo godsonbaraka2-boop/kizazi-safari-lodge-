@@ -1,4 +1,5 @@
 # Tasks
+- [x] Fix `/privacy` and verify the privacy policy opens on the Mainnet Vercel domain.
 - [x] Deploy Mainnet host-specific Pi keys and validation to Vercel, then verify the live domain.
 - [x] Update the English privacy policy to match current data collection and verify the page opens.
 - [x] Request Pi wallet-address permission and show definitive reward rejection reasons safely.

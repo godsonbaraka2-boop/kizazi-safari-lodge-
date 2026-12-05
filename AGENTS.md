@@ -19,3 +19,4 @@
 - Reward creation releases its global lock only on explicit Pi wallet-permission rejection; ambiguous results stay in review, and historical recipient identities require a completed Pi payment with a matching transaction, never a guest-entered name.
 - Pi API key is chosen per request host in src/lib/pi-key.server.ts: Mainnet hosts use PI_MAINNET_API_KEY, all others PI_API_KEY; rewards stay on the Testnet key. Why: Testnet and Mainnet Pi apps have separate keys and domains.
 - Keep public Pi host registration and validation keys in src/lib/pi-app-config.ts, shared by domain checks and the validation route, so Mainnet verification does not invalidate Testnet.
+- Keep `/privacy` as a permanent route redirect to `/privacy-policy` so shared privacy links remain usable without duplicating policy content.
