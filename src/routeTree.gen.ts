@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as PiDottomlRouteImport } from './routes/pi[.]toml'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ValidationKeyDottxtRouteImport } from './routes/validation-key[.]txt'
@@ -29,6 +30,11 @@ const AdminRoute = AdminRouteImport.update({
 const PiDottomlRoute = PiDottomlRouteImport.update({
   id: '/pi.toml',
   path: '/pi.toml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/pi.toml': typeof PiDottomlRoute
+  '/privacy': typeof PrivacyRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/terms': typeof TermsRoute
   '/validation-key.txt': typeof ValidationKeyDottxtRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/pi.toml': typeof PiDottomlRoute
+  '/privacy': typeof PrivacyRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/terms': typeof TermsRoute
   '/validation-key.txt': typeof ValidationKeyDottxtRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/pi.toml': typeof PiDottomlRoute
+  '/privacy': typeof PrivacyRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/terms': typeof TermsRoute
   '/validation-key.txt': typeof ValidationKeyDottxtRoute
@@ -78,6 +87,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/pi.toml'
+    | '/privacy'
     | '/privacy-policy'
     | '/terms'
     | '/validation-key.txt'
@@ -86,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/pi.toml'
+    | '/privacy'
     | '/privacy-policy'
     | '/terms'
     | '/validation-key.txt'
@@ -94,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/pi.toml'
+    | '/privacy'
     | '/privacy-policy'
     | '/terms'
     | '/validation-key.txt'
@@ -103,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   PiDottomlRoute: typeof PiDottomlRoute
+  PrivacyRoute: typeof PrivacyRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   TermsRoute: typeof TermsRoute
   ValidationKeyDottxtRoute: typeof ValidationKeyDottxtRoute
@@ -129,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/pi.toml'
       fullPath: '/pi.toml'
       preLoaderRoute: typeof PiDottomlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy-policy': {
@@ -159,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   PiDottomlRoute: PiDottomlRoute,
+  PrivacyRoute: PrivacyRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   TermsRoute: TermsRoute,
   ValidationKeyDottxtRoute: ValidationKeyDottxtRoute,
