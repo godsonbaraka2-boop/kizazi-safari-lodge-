@@ -1,5 +1,6 @@
 # Tasks
-- [ ] Update the English privacy policy to match current data collection and verify the page opens.
+- [x] Deploy Mainnet host-specific Pi keys and validation to Vercel, then verify the live domain.
+- [x] Update the English privacy policy to match current data collection and verify the page opens.
 - [x] Request Pi wallet-address permission and show definitive reward rejection reasons safely.
 - [x] Recover verified identities from historical paid bookings/orders and show them in admin rewards.
 - [x] Verify reward recovery, deploy to Vercel, and check the primary domain.

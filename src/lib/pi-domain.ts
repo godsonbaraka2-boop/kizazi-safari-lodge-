@@ -1,3 +1,5 @@
+import { getPiValidationKey } from "./pi-app-config";
+
 // Pi domain discovery/validation utilities.
 // Runs BEFORE Pi.createPayment() to ensure the app can talk to Pi servers.
 //
@@ -6,13 +8,11 @@
 // ilimradi validation-key.txt ipo sahihi na Pi SDK imepakia.
 
 export const PI_ALLOWED_ORIGINS: string[] = [
+  "https://kizazi-safari-lodge-4sib.vercel.app",
   "https://kizazi-safari-lodge.vercel.app",
   "https://kizazilodgeuqc0446.pinet.com",
   // Domain zote za Vercel/custom zinaruhusiwa automatically (tazama isAllowedOrigin).
 ];
-
-export const PI_VALIDATION_KEY =
-  "ad9a2138c79142e52736ebb4ee883c9fcfa46a757819e90b26f5c19145e4360a844d3226fb446edb57acdc1ae12e839368dd35984895792e3d176a38485a0080";
 
 export type DomainCheck = {
   ok: boolean;
@@ -78,7 +78,7 @@ export async function discoverPiDomain(): Promise<DomainCheck> {
       return { ok: false, reason: "validation-key-missing", currentOrigin };
     }
     const text = (await res.text()).trim();
-    if (text !== PI_VALIDATION_KEY) {
+    if (text !== getPiValidationKey(host)) {
       return { ok: false, reason: "validation-key-mismatch", currentOrigin };
     }
   } catch {

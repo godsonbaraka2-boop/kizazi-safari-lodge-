@@ -15,6 +15,7 @@
 - Kitchen orders are readable only via passcode-protected server functions; no public table access.
 - Pi approval/completion verify the bearer with Pi and match the payment owner; browser tokens stay in memory to prevent trusting cached identity.
 - Verified Pi identities and reward history are backend-only; reward payouts require admin verification, a dedicated app wallet, explicit Testnet checks, a globally serialized durable record, and identical-XDR reconciliation to avoid duplicate transfers.
-- Vercel deploys must be followed by `vercel alias set <deployment> kizazi-safari-lodge.vercel.app`; the domain belongs to another Vercel project, so `--prod` alone does not update it.
+- After each Vercel deploy, explicitly alias only its intended app domain: use kizazi-safari-lodge-4sib.vercel.app for Mainnet and kizazi-safari-lodge.vercel.app for Testnet; unrelated app aliases must stay unchanged because they use separate Pi registrations.
 - Reward creation releases its global lock only on explicit Pi wallet-permission rejection; ambiguous results stay in review, and historical recipient identities require a completed Pi payment with a matching transaction, never a guest-entered name.
 - Pi API key is chosen per request host in src/lib/pi-key.server.ts: Mainnet hosts use PI_MAINNET_API_KEY, all others PI_API_KEY; rewards stay on the Testnet key. Why: Testnet and Mainnet Pi apps have separate keys and domains.
+- Keep public Pi host registration and validation keys in src/lib/pi-app-config.ts, shared by domain checks and the validation route, so Mainnet verification does not invalidate Testnet.
