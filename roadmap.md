@@ -1,4 +1,6 @@
 # Tasks
+- [x] Serve host-correct Pi well-known metadata so the Testnet app's Details card stops showing "Not Available".
+- [x] Remove every GCV announcement and put "Kizazi Safari Lodge accepts pi in Tanzania" at the top.
 - [x] Fix `/privacy` and verify the privacy policy opens on the Mainnet Vercel domain.
 - [x] Deploy Mainnet host-specific Pi keys and validation to Vercel, then verify the live domain.
 - [x] Update the English privacy policy to match current data collection and verify the page opens.
