@@ -48,7 +48,7 @@ function Terms() {
         <section className="space-y-3">
           <h2 className="font-display text-xl">2. Payments in Pi</h2>
           <p className="text-sm text-white/70 leading-relaxed">
-            All prices are shown in Pi (π) at the Global Consensus Value benchmark.
+            All prices are shown in Pi (π).
             Payments are processed through the Pi Network SDK inside the Pi Browser.
             A payment is only valid after Pi Network reports it as completed with a
             transaction ID.
