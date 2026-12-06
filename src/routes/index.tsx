@@ -8,6 +8,7 @@ import { usePiAuth } from "@/lib/use-pi-auth";
 import { usePiPayment } from "@/lib/use-pi-payment";
 import { saveBooking, recordPiPayment, checkRoomAvailability, listOccupiedRooms } from "@/lib/bookings.functions";
 import { createDiningOrder } from "@/lib/dining.functions";
+import { getPiAccessToken } from "@/lib/pi-session";
 import { DiningCheckout, type DiningDetails } from "@/components/DiningCheckout";
 import heroImg from "@/assets/hero.jpg";
 import roomSavannah from "@/assets/room-savannah.jpg";
@@ -141,8 +142,14 @@ function Index() {
 
 
   const handleMenuPay = async (item: { name: string; piAmount: number }, details: DiningDetails) => {
-    const { guestRoom, guestName, quantity } = details;
+    const { guestRoom, quantity } = details;
     setDiningError(null);
+    if (!piUser) {
+      setDiningError("Please sign in with Pi to order food.");
+      void piSignIn();
+      return;
+    }
+    const guestName = `@${piUser.username}`;
     const amount = Number((item.piAmount * quantity).toPrecision(6));
 
     setPayingItem(item.name);
@@ -159,7 +166,7 @@ function Index() {
             itemName: item.name,
             quantity,
             guestRoom,
-            guestName,
+            accessToken: getPiAccessToken(),
             totalPi: amount,
             paymentId: res?.paymentId ?? "",
             txid: res?.txid,
@@ -196,7 +203,7 @@ function Index() {
   }, [fetchOccupied, bookRoom]);
   return (
     <div className="min-h-screen bg-sand-50 text-earth-900 font-sans selection:bg-savannah/20">
-      {diningItem && <DiningCheckout key={diningItem.name} item={diningItem} busy={payingItem !== null} error={diningError} onClose={() => setDiningItem(null)} onPay={(details) => handleMenuPay(diningItem, details)} />}
+      {diningItem && <DiningCheckout key={diningItem.name} item={diningItem} username={piUser?.username ?? null} onSignIn={() => { void piSignIn(); }} busy={payingItem !== null} error={diningError} onClose={() => setDiningItem(null)} onPay={(details) => handleMenuPay(diningItem, details)} />}
       {/* Header */}
       <header className="sticky top-0 z-40 bg-sand-50/80 backdrop-blur-md border-b border-earth-900/5 px-6 py-4 flex justify-between items-center gap-4">
         <div className="text-xl font-bold tracking-tighter uppercase font-display italic">

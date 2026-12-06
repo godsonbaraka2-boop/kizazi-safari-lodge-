@@ -1,4 +1,5 @@
 import { getPiApiKey } from "./pi-key.server";
+import { assertOwnedPayment } from "./pi-payment-policy";
 /**
  * Server-only: confirms with Pi Network that a payment really happened
  * before the app records a booking or order as paid.
@@ -6,6 +7,7 @@ import { getPiApiKey } from "./pi-key.server";
 export async function verifyPiPayment(
   paymentId: string,
   expectedAmount: number,
+  expectedUid?: string,
 ): Promise<{ ok: true; txid: string } | { ok: false; reason: string }> {
   const key = getPiApiKey();
   if (!key) return { ok: false, reason: "Payments are not configured" };
@@ -16,6 +18,8 @@ export async function verifyPiPayment(
     );
     if (!res.ok) return { ok: false, reason: "Payment not found" };
     const p = (await res.json()) as {
+      user_uid?: string;
+      direction?: string;
       amount?: number;
       status?: {
         transaction_verified?: boolean;
@@ -25,6 +29,13 @@ export async function verifyPiPayment(
       };
       transaction?: { txid?: string } | null;
     };
+    if (expectedUid) {
+      try {
+        assertOwnedPayment(p, expectedUid);
+      } catch {
+        return { ok: false, reason: "This payment does not belong to your Pi account." };
+      }
+    }
     const s = p.status ?? {};
     if (s.cancelled || s.user_cancelled) return { ok: false, reason: "Payment was cancelled" };
     if (!s.transaction_verified || !s.developer_completed || !p.transaction?.txid) {

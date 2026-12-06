@@ -13,6 +13,7 @@
 - Prices live in src/lib/prices.ts and are enforced server-side (payment approval + save); never trust amounts from the browser.
 - Admin passcode checks go through src/lib/admin-auth.server.ts (constant-time compare + DB-backed rate limit).
 - Kitchen orders are readable only via passcode-protected server functions; no public table access.
+- Food checkout never accepts a typed guest name; dining-identity.server.ts derives it from Pi authentication and matches the completed payment owner before saving, preventing substituted identities.
 - Pi approval/completion verify the bearer with Pi and match the payment owner; browser tokens stay in memory to prevent trusting cached identity.
 - Verified Pi identities and reward history are backend-only; reward payouts require admin verification, a dedicated app wallet, explicit Testnet checks, a globally serialized durable record, and identical-XDR reconciliation to avoid duplicate transfers.
 - After each Vercel deploy, explicitly alias only its intended app domain: use kizazi-safari-lodge-4sib.vercel.app for Mainnet and kizazi-safari-lodge.vercel.app for Testnet; unrelated app aliases must stay unchanged because they use separate Pi registrations.

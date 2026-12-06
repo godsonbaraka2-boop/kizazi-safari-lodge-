@@ -42,7 +42,7 @@ function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="text-earth-900/60 text-sm">Kizazi Safari Lodge</p>
-          <p className="text-earth-900/60 text-sm mt-2">Last updated: 4 December 2026</p>
+          <p className="text-earth-900/60 text-sm mt-2">Last updated: 6 December 2026</p>
         </div>
 
         <section className="prose prose-earth max-w-none space-y-8 text-lg leading-relaxed mb-12">
@@ -56,7 +56,7 @@ function PrivacyPolicyPage() {
               <li><strong>Pi account:</strong> your authenticated Pi username and unique Pi user identifier. The room booking form uses your Pi username automatically; it does not ask you to type your full name.</li>
               <li><strong>Booking details:</strong> room type, check-in and check-out dates, number of guests, booking code, status, and any special requests or notes you choose to provide. Please avoid including sensitive information that is not needed for your stay.</li>
               <li><strong>Optional phone number:</strong> you can book without providing a phone number. If you provide one, we use it for stay-related contact, such as airport-transfer arrangements, not for marketing.</li>
-              <li><strong>Food orders:</strong> the guest name entered for the order, whether you are a walk-in or staying guest, your selected room if staying, food items, quantities, and order status.</li>
+              <li><strong>Food orders:</strong> your authenticated Pi username, used automatically without asking you to enter a name; whether you are a walk-in or staying guest; your selected room if staying; food items, quantities, and order status.</li>
               <li><strong>Pi payments and rewards:</strong> amounts, payment identifiers, blockchain transaction identifiers, verification status, and related booking or order details. Where you grant Pi wallet-address permission, we check that permission to support admin-issued rewards and use the recipient account and transaction information needed to deliver and audit them.</li>
             </ul>
             <p className="mt-4">We do not ask for an email address in the booking form. We never ask guests for their Pi password, wallet passphrase, or private key. If you email or message us voluntarily, we receive your contact details and the contents of your message.</p>
