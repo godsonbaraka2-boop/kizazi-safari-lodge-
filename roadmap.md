@@ -1,4 +1,5 @@
 # Tasks
+- [x] Deploy the tour number-of-people option to Vercel and verify both live domains; prices multiply per person on Testnet and Mainnet. No real Pi payment placed.
 - [x] Use the authenticated Pi username for food orders and update the privacy policy; mobile form checks and identity/payment tests passed. No real Pi order placed.
 - [x] Serve host-correct Pi well-known metadata so the Testnet app's Details card stops showing "Not Available".
 - [x] Remove every GCV announcement and put "Kizazi Safari Lodge accepts pi in Tanzania" at the top.
