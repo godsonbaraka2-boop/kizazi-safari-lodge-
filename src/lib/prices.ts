@@ -57,6 +57,12 @@ export function tourPrice(tour: string): number | null {
   const usd = TOUR_USD[tour];
   return usd === undefined ? null : toPiAmount(usd);
 }
+/** Tour total for a group; people must be a whole number from 1 to 20. */
+export function tourTotal(tour: string, people: number): number | null {
+  const each = tourPrice(tour);
+  if (each === null || !Number.isInteger(people) || people < 1 || people > 20) return null;
+  return Number((each * people).toPrecision(6));
+}
 export function nightsBetween(checkIn: string, checkOut: string): number {
   return Math.round((Date.parse(checkOut) - Date.parse(checkIn)) / 86400000);
 }

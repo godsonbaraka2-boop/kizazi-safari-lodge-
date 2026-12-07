@@ -1,5 +1,5 @@
 import { getPiApiKey } from "./pi-key.server";
-import { roomTotal, foodTotal, tourPrice, nightsBetween } from "./prices";
+import { roomTotal, foodTotal, tourTotal, nightsBetween } from "./prices";
 
 const BLOCKING = ["confirmed", "paid", "checked-in"];
 
@@ -53,7 +53,9 @@ export async function checkPaymentBeforeApproval(
     if (!Number.isInteger(qty) || qty < 1 || qty > 50) return { ok: false, reason: "Invalid quantity" };
     expected = foodTotal(str(m.item), qty);
   } else if (m.kind === "tour_booking") {
-    expected = tourPrice(str(m.tour));
+    const people = m.people === undefined ? 1 : Number(m.people);
+    if (!Number.isInteger(people) || people < 1 || people > 20) return { ok: false, reason: "Invalid number of people" };
+    expected = tourTotal(str(m.tour), people);
   } else {
     return { ok: false, reason: "Unknown payment type" };
   }

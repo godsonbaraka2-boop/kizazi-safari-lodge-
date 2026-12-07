@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { roomPricePerNight, roomTotal, foodTotal, tourPrice, nightsBetween } from "./prices";
+import { roomPricePerNight, roomTotal, foodTotal, tourTotal, nightsBetween } from "./prices";
 
 const bookingSchema = z.object({
   confirmationCode: z.string().min(3).max(20),
@@ -140,7 +140,7 @@ export const recordPiPayment = createServerFn({ method: "POST" })
         ? roomPricePerNight(data.itemName)
         : data.kind === "food"
           ? foodTotal(data.itemName, data.quantity ?? 1)
-          : tourPrice(data.itemName);
+          : tourTotal(data.itemName, data.quantity ?? 1);
     if (expected === null) return { ok: false as const, message: "Unknown item." };
     const verified = await verifyPiPayment(data.paymentId, expected);
     if (!verified.ok) return { ok: false as const, message: verified.reason };
@@ -155,7 +155,7 @@ export const recordPiPayment = createServerFn({ method: "POST" })
       check_in: today,
       check_out: today,
       nights: 0,
-      guests: 1,
+      guests: data.kind === "tour" ? (data.quantity ?? 1) : 1,
       room: data.itemName,
       price_per_night: expected,
       total_pi: expected,

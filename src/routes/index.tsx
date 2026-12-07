@@ -88,6 +88,7 @@ function Index() {
   const { pay: piPay, paying: piPaying } = usePiPayment();
   const [payingItem, setPayingItem] = useState<string | null>(null);
   const [payingTour, setPayingTour] = useState<string | null>(null);
+  const [tourPeople, setTourPeople] = useState<Record<string, number>>({});
   const logPayment = useServerFn(recordPiPayment);
   const sendToKitchen = useServerFn(createDiningOrder);
   const [diningItem, setDiningItem] = useState<{ name: string; piAmount: number } | null>(null);
@@ -120,16 +121,18 @@ function Index() {
 
   const handleTourPay = async (tour: { name: string; piAmount: number }) => {
     setPayingTour(tour.name);
+    const people = tourPeople[tour.name] ?? 1;
+    const total = Number((tour.piAmount * people).toPrecision(6));
     try {
       const res = await piPay({
-        amount: tour.piAmount,
-        memo: `Kizazi Lodge — ${tour.name}`,
-        metadata: { kind: "tour_booking", tour: tour.name },
+        amount: total,
+        memo: `Kizazi Lodge — ${tour.name} × ${people}`,
+        metadata: { kind: "tour_booking", tour: tour.name, people },
       });
-      await savePaymentRecord("tour", tour.name, tour.piAmount, res);
+      await savePaymentRecord("tour", tour.name, total, res, people);
       window.open(
         wa(
-          `Hello, I just paid ${tour.piAmount} π for the "${tour.name}" safari via Pi Network. Payment ID: ${res.paymentId}, txid: ${res.txid}. Please confirm my booking.`,
+          `Hello, I just paid ${total} π for the "${tour.name}" safari (${people} ${people === 1 ? "person" : "people"}) via Pi Network. Payment ID: ${res.paymentId}, txid: ${res.txid}. Please confirm my booking.`,
         ),
         "_blank",
       );
@@ -632,6 +635,19 @@ function Index() {
                 <p className="text-xs text-earth-900/60 mb-4">{tour.meta}</p>
                 <p className="font-mono text-savannah text-sm mb-4">{tour.price}</p>
                 <div className="mt-auto flex flex-col gap-2">
+                  <label className="flex items-center justify-between gap-2 text-xs text-earth-900/70">
+                    <span>People</span>
+                    <select
+                      aria-label={`Number of people for ${tour.name}`}
+                      value={tourPeople[tour.name] ?? 1}
+                      onChange={(e) => setTourPeople((p) => ({ ...p, [tour.name]: Number(e.target.value) }))}
+                      className="border border-earth-900/10 rounded-lg px-2 py-1 bg-white"
+                    >
+                      {Array.from({ length: 20 }, (_, i) => i + 1).map((n) => (
+                        <option key={n} value={n}>{n}</option>
+                      ))}
+                    </select>
+                  </label>
                   <button
                     type="button"
                     onClick={() => void handleTourPay(tour)}
@@ -640,7 +656,7 @@ function Index() {
                   >
                     {piPaying && payingTour === tour.name
                       ? "…"
-                      : `${t("rooms.pay")} ${tour.piAmount} π`}
+                      : `${t("rooms.pay")} ${Number((tour.piAmount * (tourPeople[tour.name] ?? 1)).toPrecision(6))} π`}
                   </button>
                   <a
                     href={wa(`Hello, I would like more information about the "${tour.name}" safari.`)}
