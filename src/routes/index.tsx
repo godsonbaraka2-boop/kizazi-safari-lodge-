@@ -480,7 +480,7 @@ function Index() {
           <div className="relative min-h-[360px] overflow-hidden lg:min-h-[560px]">
             <img
               src={lodgePool}
-              alt="Modern infinity swimming pool overlooking the Serengeti at dusk at Kizazi Safari Lodge"
+              alt="Modern infinity swimming pool overlooking the Arusha plains at dusk at Kizazi Safari Lodge"
               loading="lazy"
               width={1536}
               height={1024}
@@ -496,7 +496,8 @@ function Index() {
                 The Infinity Pool
               </h3>
               <p className="text-sm leading-7 text-white/70 md:text-base">
-                Our sparkling modern infinity pool appears to melt into the Serengeti horizon.
+                Our sparkling modern infinity pool appears to melt into the Arusha horizon, with
+                Mount Meru rising beyond it.
                 Swim at sunrise, cool off after a game drive and watch the sky burn orange at
                 dusk from a comfortable lounger, with drinks and towels served poolside.
               </p>
@@ -1083,9 +1084,9 @@ const FACILITIES = [
   },
   {
     name: "Infinity Pool",
-    desc: "Cool off in a pool that seems to merge into the endless Serengeti plains.",
+    desc: "Cool off in a pool that seems to merge into the endless Arusha plains, with Mount Meru glowing on the horizon.",
     img: facilityPool,
-    alt: "Infinity pool overlooking the Serengeti at sunset",
+    alt: "Infinity pool overlooking the Arusha plains at sunset",
   },
   {
     name: "Sundowner Deck",
