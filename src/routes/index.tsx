@@ -11,6 +11,7 @@ import { createDiningOrder } from "@/lib/dining.functions";
 import { getPiAccessToken } from "@/lib/pi-session";
 import { DiningCheckout, type DiningDetails } from "@/components/DiningCheckout";
 import heroImg from "@/assets/hero.jpg";
+import mountMeruHero from "@/assets/mount-meru-lodge-sunset.jpg.asset.json";
 import roomSavannah from "@/assets/room-savannah.jpg";
 import roomAcacia from "@/assets/room-acacia.jpg";
 import roomKilimanjaro from "@/assets/room-kilimanjaro.jpg";
@@ -251,22 +252,23 @@ function Index() {
       {/* Hero */}
       <section className="relative h-[85vh] overflow-hidden bg-earth-900">
         <img
-          src={heroImg}
-          alt="Luxury canvas safari tents under an acacia tree at golden hour in the Serengeti"
-          width={1280}
-          height={1664}
+          src={mountMeruHero.url}
+          alt="Mount Meru in Arusha, Tanzania, with a luxury safari lodge in the foreground at sunset"
+          width={1792}
+          height={1008}
+          fetchPriority="high"
           className="absolute inset-0 w-full h-full object-cover opacity-70"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-earth-900 via-transparent to-transparent" />
         <div className="absolute bottom-12 px-6 max-w-2xl animate-fade-up">
           <span className="inline-block mb-3 px-2 py-1 bg-savannah text-white text-[10px] font-bold tracking-widest uppercase">
-            {t("hero.badge")}
+            Arusha
           </span>
           <h1 className="text-5xl md:text-6xl font-display italic text-white mb-4 text-balance leading-[1.1]">
-            {t("hero.title")}
+            Kizazi Safari Lodge - Arusha
           </h1>
           <p className="text-white/70 text-sm mb-6">
-            {t("hero.subtitle")}
+            Experience the beauty of Arusha, Tanzania
           </p>
           <a
             href={wa("Hello! I would like to enquire about a stay at Kizazi Safari Lodge.")}
