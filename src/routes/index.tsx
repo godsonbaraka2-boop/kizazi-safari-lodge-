@@ -11,7 +11,7 @@ import { createDiningOrder } from "@/lib/dining.functions";
 import { getPiAccessToken } from "@/lib/pi-session";
 import { DiningCheckout, type DiningDetails } from "@/components/DiningCheckout";
 import heroImg from "@/assets/hero.jpg";
-import mountMeruHero from "@/assets/mount-meru-lodge-sunset.jpg.asset.json";
+import mountMeruHero from "@/assets/mount-meru-lodge-sunset.jpg";
 import roomSavannah from "@/assets/room-savannah.jpg";
 import roomAcacia from "@/assets/room-acacia.jpg";
 import roomKilimanjaro from "@/assets/room-kilimanjaro.jpg";
@@ -252,7 +252,7 @@ function Index() {
       {/* Hero */}
       <section className="relative h-[85vh] overflow-hidden bg-earth-900">
         <img
-          src={mountMeruHero.url}
+          src={mountMeruHero}
           alt="Mount Meru in Arusha, Tanzania, with a luxury safari lodge in the foreground at sunset"
           width={1792}
           height={1008}
